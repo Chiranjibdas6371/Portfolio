@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chiranjib Das — AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ─── DESIGN TOKENS ───────────────────────────────────────────────── */
+:root {
+  --accent:        #7c3aed;
+  --accent2:       #2563eb;
+  --accent-glow:   #a78bfa;
+  --accent2-glow:  #60a5fa;
+  --accent-muted:  rgba(124,58,237,.13);
+  --accent-border: rgba(167,139,250,.25);
+  --neon:          #0ff;
+  --neon-muted:    rgba(0,255,255,.08);
+
+  /* dark defaults */
+  --bg:         #050812;
+  --bg2:        #090d1a;
+  --bg3:        #0e1225;
+  --surface:    rgba(255,255,255,.04);
+  --border:     rgba(255,255,255,.07);
+  --txt:        #edf0f8;
+  --txt2:       #7b88a5;
+  --txt3:       #3a4259;
+  --nav-bg:     rgba(5,8,18,.86);
+  --card-bg:    rgba(255,255,255,.03);
+  --card-hover: rgba(255,255,255,.06);
+  --shadow:     0 12px 48px rgba(0,0,0,.65);
+  --shadow-sm:  0 4px 16px rgba(0,0,0,.4);
+  --radius:     20px;
+  --radius-sm:  12px;
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+}
+[data-theme="light"] {
+  --bg:         #f3f4fb;
+  --bg2:        #eaecf7;
+  --bg3:        #e1e4f1;
+  --surface:    rgba(0,0,0,.04);
+  --border:     rgba(0,0,0,.08);
+  --txt:        #0c0f22;
+  --txt2:       #4a5272;
+  --txt3:       #9aa0bb;
+  --nav-bg:     rgba(243,244,251,.9);
+  --card-bg:    rgba(255,255,255,.75);
+  --card-hover: rgba(255,255,255,.95);
+  --shadow:     0 12px 48px rgba(0,0,0,.09);
+  --shadow-sm:  0 4px 16px rgba(0,0,0,.06);
+  --accent-muted: rgba(124,58,237,.08);
+  --accent-border:rgba(124,58,237,.2);
+  --neon-muted:  rgba(124,58,237,.06);
+}
+
+/* ─── RESET ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background .35s, color .35s;
+}
+
+/* ─── SCROLLBAR ──────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--accent), var(--accent2)); border-radius: 4px; }
+
+/* ─── NOISE OVERLAY ──────────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background: var(--grain);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── AURORA BACKGROUND ─────────────────────────────────────────── */
+.aurora {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: .28;
+}
+.aurora-blob.a1 {
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+  top: -250px; left: -200px;
+  animation: aFloat 20s ease-in-out infinite;
+}
+.aurora-blob.a2 {
+  width: 580px; height: 580px;
+  background: radial-gradient(circle, #2563eb 0%, transparent 70%);
+  bottom: -150px; right: -150px;
+  animation: aFloat2 24s ease-in-out infinite;
+}
+.aurora-blob.a3 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #0ea5e9 0%, transparent 70%);
+  top: 42%; left: 58%;
+  animation: aFloat3 30s ease-in-out infinite;
+  opacity: .14;
+}
+.aurora-blob.a4 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, #a855f7 0%, transparent 70%);
+  top: 25%; left: 30%;
+  animation: aFloat 18s ease-in-out infinite reverse;
+  opacity: .12;
+}
+@keyframes aFloat  { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(70px,90px) scale(1.1)} }
+@keyframes aFloat2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-80px,-65px) scale(1.07)} }
+@keyframes aFloat3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-55px,45px)} }
+
+/* ─── NAV ────────────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 max(24px, calc((100vw - 1240px)/2));
+  background: var(--nav-bg);
+  backdrop-filter: blur(24px) saturate(1.4);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+  transition: background .3s, border-color .3s;
+}
+.nav-logo {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: -.03em;
+  color: var(--txt);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 9px;
+  font-size: .82rem;
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 0;
+  box-shadow: 0 0 18px rgba(124,58,237,.4);
+}
+.nav-links {
+  display: flex; align-items: center; gap: 4px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--txt2);
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 9px;
+  transition: color .2s, background .2s;
+  letter-spacing: .01em;
+}
+.nav-links a:hover { color: var(--txt); background: var(--surface); }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.theme-btn {
+  width: 38px; height: 38px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  transition: background .2s, border-color .2s, transform .15s;
+}
+.theme-btn:hover { background: var(--card-hover); transform: scale(1.06); }
+
+/* Resume button in nav */
+.nav-resume {
+  padding: 7px 16px;
+  background: var(--surface);
+  color: var(--txt2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: all .2s;
+  letter-spacing: .01em;
+}
+.nav-resume:hover { border-color: var(--accent-border); color: var(--accent-glow); background: var(--accent-muted); }
+.nav-resume svg { width: 14px; height: 14px; }
+
+.nav-cta {
+  padding: 8px 20px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  transition: all .2s;
+  box-shadow: 0 0 24px rgba(124,58,237,.35);
+}
+.nav-cta:hover { opacity: .88; transform: translateY(-1px); box-shadow: 0 0 36px rgba(124,58,237,.55); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--txt); border-radius: 2px; transition: all .3s; }
+
+/* ─── CONTAINER ─────────────────────────────────────────────────── */
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative; z-index: 2;
+}
+
+/* ─── HERO ───────────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 100px 0 60px;
+  position: relative;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 64px;
+  align-items: center;
+  width: 100%;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px;
+  background: var(--accent-muted);
+  border: 1px solid var(--accent-border);
+  border-radius: 100px;
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--accent-glow);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 7px; height: 7px;
+  background: var(--accent-glow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.7)} }
+
+.hero-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(3rem, 6.5vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  color: var(--txt);
+  margin-bottom: 14px;
+}
+.hero-name .gradient-text {
+  background: linear-gradient(135deg, var(--accent-glow) 0%, var(--accent2-glow) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-title {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: var(--txt2);
+  font-weight: 400;
+  margin-bottom: 26px;
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap;
+}
+.hero-title strong { color: var(--txt); font-weight: 600; }
+.role-cursor {
+  display: inline-block;
+  width: 2px; height: 1.1em;
+  background: var(--accent-glow);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--txt2);
+  max-width: 530px;
+  line-height: 1.8;
+  margin-bottom: 38px;
+  font-weight: 400;
+}
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.btn-primary {
+  padding: 14px 30px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  border-radius: 13px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .95rem;
+  transition: all .25s;
+  box-shadow: 0 0 32px rgba(124,58,237,.4);
+  display: inline-flex; align-items: center; gap: 8px;
+  letter-spacing: .01em;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(124,58,237,.65); }
+
+.btn-secondary {
+  padding: 14px 30px;
+  background: var(--surface);
+  color: var(--txt);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .95rem;
+  transition: all .25s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-secondary:hover { background: var(--card-hover); border-color: var(--accent-border); transform: translateY(-2px); }
+
+/* Resume CTA button (hero) */
+.btn-resume {
+  padding: 14px 30px;
+  background: transparent;
+  color: var(--accent-glow);
+  border: 1.5px solid var(--accent-border);
+  border-radius: 13px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .95rem;
+  transition: all .25s;
+  display: inline-flex; align-items: center; gap: 8px;
+  letter-spacing: .01em;
+}
+.btn-resume:hover {
+  background: var(--accent-muted);
+  border-color: var(--accent-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(167,139,250,.2);
+}
+.btn-resume svg { width: 16px; height: 16px; }
+
+.hero-socials {
+  display: flex; gap: 10px;
+  margin-top: 4px;
+}
+.social-link {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  color: var(--txt2);
+  font-size: 1rem;
+  font-weight: 700;
+  transition: all .2s;
+}
+.social-link:hover {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(124,58,237,.4);
+}
+
+/* Hero avatar — hexagonal shape feel with clip-path glow */
+.hero-avatar-wrap {
+  position: relative; flex-shrink: 0;
+}
+.hero-avatar {
+  width: 300px; height: 300px;
+  border-radius: 32px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 5.5rem;
+  font-weight: 900;
+  color: rgba(255,255,255,.9);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 90px rgba(124,58,237,.4), var(--shadow);
+}
+.hero-avatar img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 32px;
+}
+.hero-avatar-ring {
+  position: absolute; inset: -3px;
+  border-radius: 35px;
+  background: linear-gradient(135deg, var(--accent), transparent 50%, var(--accent2));
+  z-index: -1;
+  opacity: .7;
+}
+.hero-avatar-badge {
+  position: absolute; bottom: -14px; right: -14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  box-shadow: 0 4px 18px rgba(124,58,237,.45);
+  white-space: nowrap;
+}
+
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+  margin-top: 28px;
+  background: var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.stat-item {
+  background: var(--card-bg);
+  padding: 15px 16px;
+  text-align: center;
+  transition: background .2s;
+}
+.stat-item:hover { background: var(--card-hover); }
+.stat-number {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent-glow), var(--accent2-glow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label {
+  font-size: .7rem;
+  color: var(--txt2);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+/* ─── SECTION COMMONS ──────────────────────────────────────────── */
+section { padding: 100px 0; position: relative; z-index: 2; }
+.section-label {
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--accent-glow);
+  margin-bottom: 10px;
+}
+.section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  color: var(--txt);
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 1rem;
+  color: var(--txt2);
+  max-width: 540px;
+  line-height: 1.75;
+  margin-bottom: 56px;
+}
+.divider {
+  width: 44px; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 3px;
+  margin-bottom: 48px;
+}
+
+/* ─── RESUME SECTION ──────────────────────────────────────────── */
+.resume-strip {
+  background: linear-gradient(135deg, rgba(124,58,237,.12) 0%, rgba(37,99,235,.12) 100%);
+  border: 1px solid var(--accent-border);
+  border-radius: 20px;
+  padding: 32px 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 60px;
+  backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+}
+.resume-strip::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(124,58,237,.06), transparent 60%);
+  pointer-events: none;
+}
+.resume-strip-text {}
+.resume-strip-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--txt);
+  margin-bottom: 4px;
+  letter-spacing: -.02em;
+}
+.resume-strip-sub {
+  font-size: .88rem;
+  color: var(--txt2);
+}
+.resume-strip-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.resume-btn-dl {
+  padding: 11px 24px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  border-radius: 11px;
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 700;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all .2s;
+  box-shadow: 0 0 24px rgba(124,58,237,.35);
+  letter-spacing: .01em;
+}
+.resume-btn-dl:hover { transform: translateY(-2px); box-shadow: 0 0 38px rgba(124,58,237,.55); }
+.resume-btn-view {
+  padding: 11px 24px;
+  background: var(--surface);
+  color: var(--txt2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 600;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all .2s;
+}
+.resume-btn-view:hover { background: var(--card-hover); border-color: var(--accent-border); color: var(--accent-glow); }
+.resume-badge {
+  position: absolute; top: 14px; right: 16px;
+  font-size: .68rem;
+  font-weight: 700;
+  color: #10b981;
+  background: rgba(16,185,129,.12);
+  border: 1px solid rgba(16,185,129,.25);
+  border-radius: 100px;
+  padding: 3px 10px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+/* ─── SKILLS ──────────────────────────────────────────────────── */
+#skills { background: var(--bg2); }
+.skills-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 18px; }
+.skill-category {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  transition: all .3s;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+.skill-category::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.skill-category:hover { border-color: var(--accent-border); background: var(--card-hover); transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+.skill-category:hover::after { opacity: 1; }
+.skill-cat-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 18px;
+}
+.skill-cat-icon {
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--accent-muted), rgba(37,99,235,.08));
+  border: 1px solid var(--accent-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem;
+}
+.skill-cat-name {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: .92rem;
+  color: var(--txt);
+  letter-spacing: -.01em;
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-tag {
+  padding: 5px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--txt2);
+  transition: all .2s;
+  cursor: default;
+  letter-spacing: .01em;
+}
+.skill-tag:hover { background: var(--accent-muted); border-color: var(--accent-border); color: var(--accent-glow); }
+
+/* ─── EXPERIENCE ──────────────────────────────────────────────── */
+.exp-timeline { position: relative; }
+.exp-timeline::before {
+  content: '';
+  position: absolute;
+  left: 22px; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border) 10%, var(--border) 90%, transparent);
+}
+.exp-item {
+  display: flex; gap: 28px;
+  margin-bottom: 42px;
+  padding-left: 8px;
+  position: relative;
+}
+.exp-dot {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--accent-muted);
+  border: 2px solid var(--accent-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .65rem; color: var(--accent-glow);
+  flex-shrink: 0;
+  margin-top: 3px;
+  position: relative; z-index: 1;
+  transition: all .3s;
+}
+.exp-item:hover .exp-dot {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 0 22px rgba(124,58,237,.5);
+}
+.exp-card {
+  flex: 1;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 26px 30px;
+  transition: all .3s;
+  backdrop-filter: blur(10px);
+}
+.exp-card:hover { border-color: var(--accent-border); background: var(--card-hover); transform: translateX(4px); }
+.exp-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px;
+  margin-bottom: 6px;
+}
+.exp-role {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--txt);
+  letter-spacing: -.01em;
+}
+.exp-duration {
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--accent-glow);
+  background: var(--accent-muted);
+  padding: 3px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--accent-border);
+  white-space: nowrap;
+}
+.exp-company {
+  font-size: .88rem;
+  color: var(--txt2);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+.exp-achievements {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-achievements li {
+  font-size: .88rem;
+  color: var(--txt2);
+  padding-left: 18px;
+  position: relative;
+  line-height: 1.65;
+}
+.exp-achievements li::before {
+  content: '';
+  position: absolute; left: 0; top: 8px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+}
+
+/* ─── PROJECTS ────────────────────────────────────────────────── */
+#projects { background: var(--bg2); }
+.projects-filter {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 36px;
+}
+.filter-btn {
+  padding: 7px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--txt2);
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  letter-spacing: .02em;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 0 16px rgba(124,58,237,.3);
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px;
+  display: flex; flex-direction: column;
+  gap: 14px;
+  transition: all .35s;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.project-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.project-card:hover { border-color: var(--accent-border); background: var(--card-hover); transform: translateY(-6px); box-shadow: var(--shadow); }
+.project-card:hover::before { opacity: 1; }
+.project-card.hidden { display: none; }
+
+/* Featured badge on project */
+.project-featured {
+  position: absolute; top: 18px; right: 18px;
+  font-size: .66rem;
+  font-weight: 800;
+  color: #f59e0b;
+  background: rgba(245,158,11,.12);
+  border: 1px solid rgba(245,158,11,.28);
+  border-radius: 100px;
+  padding: 2px 9px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.project-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 10px;
+}
+.project-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent-muted), rgba(37,99,235,.08));
+  border: 1px solid var(--accent-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.project-links { display: flex; gap: 8px; }
+.project-link {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--txt2);
+  text-decoration: none;
+  font-size: .85rem;
+  transition: all .2s;
+}
+.project-link:hover { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border-color: transparent; }
+.project-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.03rem;
+  font-weight: 800;
+  color: var(--txt);
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.project-desc {
+  font-size: .85rem;
+  color: var(--txt2);
+  line-height: 1.7;
+  flex: 1;
+}
+.project-tech {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.tech-pill {
+  padding: 3px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--txt3);
+  transition: all .2s;
+  letter-spacing: .02em;
+}
+.project-card:hover .tech-pill { border-color: var(--accent-border); color: var(--accent-glow); background: var(--accent-muted); }
+.project-features {
+  display: flex; flex-direction: column; gap: 5px;
+}
+.feature-item {
+  font-size: .79rem;
+  color: var(--txt2);
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.feature-item::before {
+  content: '▸';
+  color: var(--accent-glow);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ─── EDUCATION ───────────────────────────────────────────────── */
+.edu-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 38px;
+  display: flex; gap: 28px; align-items: flex-start;
+  transition: all .3s;
+  backdrop-filter: blur(10px);
+}
+.edu-card:hover { border-color: var(--accent-border); background: var(--card-hover); transform: translateY(-3px); box-shadow: var(--shadow); }
+.edu-icon {
+  width: 60px; height: 60px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--accent-muted), rgba(37,99,235,.08));
+  border: 1px solid var(--accent-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.7rem;
+  flex-shrink: 0;
+}
+.edu-degree {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--txt);
+  margin-bottom: 5px;
+  letter-spacing: -.02em;
+}
+.edu-school {
+  font-size: .95rem;
+  color: var(--txt2);
+  margin-bottom: 14px;
+}
+.edu-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+.edu-badge {
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: .78rem;
+  font-weight: 700;
+  display: flex; align-items: center; gap: 5px;
+}
+.edu-badge.year { background: var(--accent-muted); border: 1px solid var(--accent-border); color: var(--accent-glow); }
+.edu-badge.cgpa { background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.25); color: #34d399; }
+
+.certifications {
+  margin-top: 40px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 14px;
+}
+.cert-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex; gap: 14px; align-items: center;
+  transition: all .3s;
+}
+.cert-card:hover { border-color: var(--accent-border); background: var(--card-hover); }
+.cert-icon { font-size: 1.7rem; flex-shrink: 0; }
+.cert-name {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--txt);
+  margin-bottom: 3px;
+  letter-spacing: -.01em;
+}
+.cert-issuer { font-size: .78rem; color: var(--txt2); }
+
+/* ─── CONTACT ─────────────────────────────────────────────────── */
+#contact { background: var(--bg2); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.contact-desc {
+  font-size: 1rem;
+  color: var(--txt2);
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+.contact-items { display: flex; flex-direction: column; gap: 13px; }
+.contact-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--txt);
+  transition: all .2s;
+}
+.contact-item:hover { border-color: var(--accent-border); background: var(--card-hover); transform: translateX(4px); }
+.contact-item-icon {
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--accent-muted), rgba(37,99,235,.08));
+  border: 1px solid var(--accent-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.contact-item-label {
+  font-size: .7rem;
+  color: var(--txt2);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  font-weight: 700;
+}
+.contact-item-value {
+  font-size: .9rem;
+  color: var(--txt);
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+/* Contact form */
+.contact-form {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 34px;
+  backdrop-filter: blur(10px);
+}
+.form-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--txt);
+  margin-bottom: 26px;
+  letter-spacing: -.02em;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.form-label { font-size: .76rem; font-weight: 700; color: var(--txt2); letter-spacing: .04em; text-transform: uppercase; }
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: var(--txt);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .9rem;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none; resize: none;
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--txt3); }
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(124,58,237,.12);
+}
+.form-textarea { min-height: 112px; }
+.form-submit {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  border: none;
+  border-radius: 13px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 0 28px rgba(124,58,237,.35);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  letter-spacing: .02em;
+}
+.form-submit:hover { opacity: .88; transform: translateY(-1px); box-shadow: 0 0 40px rgba(124,58,237,.55); }
+
+/* ─── FOOTER ──────────────────────────────────────────────────── */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 36px 0;
+  position: relative; z-index: 2;
+}
+.footer-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-copy { font-size: .83rem; color: var(--txt2); }
+.footer-copy .grad { background: linear-gradient(135deg, var(--accent-glow), var(--accent2-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700; }
+.footer-socials { display: flex; gap: 10px; }
+
+/* ─── SCROLL REVEAL ───────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+.reveal-delay-4 { transition-delay: .4s; }
+
+/* ─── GLOW CURSOR ─────────────────────────────────────────────── */
+.cursor-glow {
+  width: 450px; height: 450px;
+  position: fixed;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,.07) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  transition: opacity .3s;
+}
+
+/* ─── BACK TO TOP ─────────────────────────────────────────────── */
+.back-top {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 46px; height: 46px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 22px rgba(124,58,237,.5);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: all .3s;
+  z-index: 500;
+}
+.back-top.show { opacity: 1; transform: translateY(0); }
+.back-top:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(124,58,237,.7); }
+
+/* ─── MOBILE NAV ──────────────────────────────────────────────── */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 68px; left: 0; right: 0;
+  background: var(--nav-bg);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  z-index: 999;
+  flex-direction: column; gap: 4px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--txt2);
+  text-decoration: none;
+  font-size: .95rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 10px;
+  transition: all .2s;
+}
+.mobile-menu a:hover { color: var(--txt); background: var(--surface); }
+
+/* ─── RESPONSIVE ──────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-avatar { width: 220px; height: 220px; font-size: 4rem; margin: 0 auto 32px; }
+  .hero-grid > div:last-child { order: -1; display: flex; justify-content: center; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .nav-links, .nav-cta, .nav-resume { display: none; }
+  .hamburger { display: flex; }
+  .resume-strip { flex-direction: column; }
+}
+@media (max-width: 640px) {
+  section { padding: 72px 0; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: repeat(3,1fr); }
+  .edu-card { flex-direction: column; }
+}
+
+/* ─── ABOUT FEATURE CARDS ────────────────────────────────────── */
+.about-feature-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex; gap: 16px; align-items: flex-start;
+  transition: all .3s;
+}
+.about-feature-card:hover { border-color: var(--accent-border); background: var(--card-hover); }
+.about-feature-card span { font-size: 1.6rem; }
+.about-feature-title { font-weight: 700; color: var(--txt); font-size: .9rem; margin-bottom: 3px; letter-spacing: -.01em; font-family: 'Outfit', sans-serif; }
+.about-feature-sub { color: var(--txt2); font-size: .82rem; margin-top: 2px; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<!-- Cursor glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Aurora background -->
+<div class="aurora" aria-hidden="true">
+  <div class="aurora-blob a1"></div>
+  <div class="aurora-blob a2"></div>
+  <div class="aurora-blob a3"></div>
+  <div class="aurora-blob a4"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-mark">CD</span>
+    Chiranjib Das
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    <a href="assets/resume/Chiranjib_Das_AI_ML_Resume.pdf"
+   target="_blank"
+   class="nav-resume">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 2h7l3 3v9H3V2z"/><path d="M10 2v4h4"/><path d="M6 9h5M6 12h3"/></svg>
+      Resume
+    </a>
+    <a href="mailto:chiranjibdas4141@gmail.com" class="nav-cta">Hire Me ↗</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#education" onclick="closeMobile()">Education</a>
+  <a href="#resume" onclick="closeMobile()">📄 Resume</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- ═══ HERO ═══════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow reveal">🟢 &nbsp; Open to Opportunities</div>
+        <h1 class="hero-name reveal reveal-delay-1">
+          Chiranjib<br>
+          <span class="gradient-text">Das</span>
+        </h1>
+        <p class="hero-title reveal reveal-delay-2">
+          <strong id="roleText">AI/ML Engineer</strong><span class="role-cursor"></span>
+          &nbsp;·&nbsp; Bhubaneswar, India
+        </p>
+        <p class="hero-desc reveal reveal-delay-2">
+          AI/ML-focused Computer Science undergraduate building intelligent systems at the frontier — from deep learning and computer vision to multi-agent LLM workflows and RAG pipelines. Turning research into real-world applications.
+        </p>
+        <div class="hero-btns reveal reveal-delay-3">
+          <a href="#projects" class="btn-primary">View Projects ↓</a>
+          <a href="#resume" class="btn-resume">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 2h7l3 3v9H3V2z"/><path d="M10 2v4h4"/><path d="M8 12v-4M6 10l2 2 2-2"/></svg>
+            Get Resume
+          </a>
+          <a href="#contact" class="btn-secondary">Get in Touch</a>
+        </div>
+        <div class="hero-socials reveal reveal-delay-4">
+          <a href="https://linkedin.com/in/chiranjib-das-13449a294" target="_blank" class="social-link" title="LinkedIn" style="font-weight:900;font-size:.9rem;">in</a>
+          <a href="https://github.com/Chiranjibdas6371" target="_blank" class="social-link" title="GitHub">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="mailto:chiranjibdas4141@gmail.com" class="social-link" title="Email">✉</a>
+        </div>
+        <div class="hero-stats reveal reveal-delay-4" style="max-width:360px;margin-top:28px;">
+          <div class="stat-item">
+            <div class="stat-number">16+</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">8.7</div>
+            <div class="stat-label">CGPA</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">2+</div>
+            <div class="stat-label">Internships</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="hero-avatar-wrap reveal reveal-delay-2">
+          <div class="hero-avatar-ring"></div>
+          <div class="hero-avatar">
+            <img src="your-photo.jpeg" alt="Chiranjib Das" style="width:100%;height:100%;object-fit:cover;border-radius:32px;" onerror="this.style.display='none'">
+            <span id="avatarInitials">CD</span>
+          </div>
+          <div class="hero-avatar-badge">🤖 AI / ML Engineer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ══════════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <p class="section-label reveal">About Me</p>
+    <h2 class="section-title reveal reveal-delay-1">Crafting Intelligence,<br>One Model at a Time</h2>
+    <div class="divider reveal reveal-delay-1"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;" class="reveal reveal-delay-2">
+      <div>
+        <p style="font-size:1rem;color:var(--txt2);line-height:1.85;margin-bottom:20px;">
+          I'm an AI/ML-focused Computer Science undergraduate at GIFT Autonomous College, Bhubaneswar, with a passion for building intelligent systems that solve real-world problems. I specialize in the full spectrum of modern AI — from crafting deep learning pipelines and computer vision systems to deploying production-grade LLM applications.
+        </p>
+        <p style="font-size:1rem;color:var(--txt2);line-height:1.85;">
+          With hands-on experience across NLP, Generative AI, Retrieval-Augmented Generation, and multi-agent systems using LangChain and LangGraph, I bring both theoretical depth and practical execution. I've completed internships at CTTC Bhubaneswar where I applied CNNs and transformer architectures to healthcare automation and software development.
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="about-feature-card">
+          <span>🤖</span>
+          <div>
+            <div class="about-feature-title">AI/ML Engineering</div>
+            <div class="about-feature-sub">Deep Learning, NLP, Generative AI, Multi-Agent Systems</div>
+          </div>
+        </div>
+        <div class="about-feature-card">
+          <span>👁️</span>
+          <div>
+            <div class="about-feature-title">Computer Vision</div>
+            <div class="about-feature-sub">CNN, Transfer Learning, OpenCV, Medical Imaging</div>
+          </div>
+        </div>
+        <div class="about-feature-card">
+          <span>🔗</span>
+          <div>
+            <div class="about-feature-title">LLM & Agentic Systems</div>
+            <div class="about-feature-sub">LangChain, LangGraph, RAG Pipelines, Prompt Engineering</div>
+          </div>
+        </div>
+        <div class="about-feature-card">
+          <span>📈</span>
+          <div>
+            <div class="about-feature-title">Time Series & Forecasting</div>
+            <div class="about-feature-sub">LSTM, Stock Prediction, Sequence Modeling, Data Analysis</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESUME ═══════════════════════════════════════════════════════ -->
+<section id="resume" style="padding:60px 0;">
+  <div class="container">
+    <div class="resume-strip reveal">
+      <span class="resume-badge">PDF · Updated 2025</span>
+      <div class="resume-strip-text">
+        <div class="resume-strip-title">📄 Chiranjib Das — Resume</div>
+        <div class="resume-strip-sub">AI/ML Engineer · Deep Learning · LLM · Computer Vision · Bhubaneswar, India</div>
+      </div>
+      <div class="resume-strip-actions">
+       <a href="assets/resume/Chiranjib_Das_AI_ML_Resume.pdf"
+   download="Chiranjib_Das_AI_ML_Resume.pdf"
+   class="resume-btn-dl">
+  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M8 2v8M5 8l3 3 3-3"/>
+    <path d="M2 12v2h12v-2"/>
+  </svg>
+  Download PDF
+</a>
+
+<a href="https://drive.google.com/file/d/11Lv1TDoEO6dcY6bfm92JmLNLeYO0baiF/view?usp=sharing"
+   target="_blank"
+   class="resume-btn-view">
+  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7-5-7-5-7-5z"/>
+    <circle cx="8" cy="8" r="2"/>
+  </svg>
+  View Online
+</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ════════════════════════════════════════════════════ -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label reveal">Technical Arsenal</p>
+    <h2 class="section-title reveal reveal-delay-1">Skills & Technologies</h2>
+    <div class="divider reveal reveal-delay-1"></div>
+    <div class="skills-categories">
+      <div class="skill-category reveal reveal-delay-1">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon">🤖</div>
+          <div class="skill-cat-name">AI / Machine Learning</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">Deep Learning</span>
+          <span class="skill-tag">Neural Networks</span>
+          <span class="skill-tag">Transfer Learning</span>
+          <span class="skill-tag">Generative AI</span>
+          <span class="skill-tag">Agentic AI</span>
+          <span class="skill-tag">Multi-Agent Systems</span>
+          <span class="skill-tag">Fine-Tuning LLMs</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">RAG Pipelines</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-2">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon">👁️</div>
+          <div class="skill-cat-name">NLP & Computer Vision</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">NLP</span>
+          <span class="skill-tag">Transformers</span>
+          <span class="skill-tag">Hugging Face</span>
+          <span class="skill-tag">Computer Vision</span>
+          <span class="skill-tag">CNN</span>
+          <span class="skill-tag">OpenCV</span>
+          <span class="skill-tag">Image Classification</span>
+          <span class="skill-tag">Medical Imaging</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-3">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon">🛠️</div>
+          <div class="skill-cat-name">Frameworks & Libraries</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">Keras</span>
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">LangGraph</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">LSTM</span>
+          <span class="skill-tag">Matplotlib</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-1">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon">💻</div>
+          <div class="skill-cat-name">Programming Languages</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-2">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon">🗄️</div>
+          <div class="skill-cat-name">Databases & Tools</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Vector Databases</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">Git / GitHub</span>
+          <span class="skill-tag">Linux</span>
+          <span class="skill-tag">Jupyter Notebook</span>
+          <span class="skill-tag">Google Colab</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-3">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon">🎯</div>
+          <div class="skill-cat-name">Core CS Concepts</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Data Structures & Algorithms</span>
+          <span class="skill-tag">OOP</span>
+          <span class="skill-tag">DBMS</span>
+          <span class="skill-tag">API Integration</span>
+          <span class="skill-tag">ML Pipeline Dev</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ════════════════════════════════════════════════ -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label reveal">Work History</p>
+    <h2 class="section-title reveal reveal-delay-1">Experience</h2>
+    <div class="divider reveal reveal-delay-1"></div>
+    <div class="exp-timeline">
+      <div class="exp-item reveal reveal-delay-1">
+        <div class="exp-dot">🤖</div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-role">AI/ML Engineering Intern</div>
+            <div class="exp-duration">May 2025 – Jul 2025</div>
+          </div>
+          <div class="exp-company">CTTC Bhubaneswar</div>
+          <ul class="exp-achievements">
+            <li>Developed deep learning solutions for healthcare-focused computer vision applications using TensorFlow, Keras, and OpenCV, contributing to AI-assisted clinical workflows.</li>
+            <li>Engineered scalable ML pipelines covering data preprocessing, augmentation, model training, evaluation, and inference optimization for production-grade deployment.</li>
+            <li>Applied CNN architectures and transfer learning for multi-class medical image classification, improving diagnostic accuracy and automation efficiency.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item reveal reveal-delay-2">
+        <div class="exp-dot">☕</div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div class="exp-role">Java Development Intern</div>
+            <div class="exp-duration">Jul 2024</div>
+          </div>
+          <div class="exp-company">CTTC Bhubaneswar</div>
+          <ul class="exp-achievements">
+            <li>Built a real-time Snake Game using Java AWT with event-driven architecture, implementing collision detection and optimized game loop logic for smooth gameplay performance.</li>
+            <li>Applied core software engineering principles including object-oriented design, state management, and real-time rendering in a Java-based desktop application.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ══════════════════════════════════════════════════ -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label reveal">Portfolio</p>
+    <h2 class="section-title reveal reveal-delay-1">Projects</h2>
+    <p class="section-sub reveal reveal-delay-2">A collection of AI/ML systems, intelligent applications, and research-grade solutions built with cutting-edge technologies.</p>
+    <div class="projects-filter reveal reveal-delay-2">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="generative-ai">Generative AI</button>
+      <button class="filter-btn" data-filter="computer-vision">Computer Vision</button>
+      <button class="filter-btn" data-filter="nlp">NLP / RAG</button>
+      <button class="filter-btn" data-filter="multi-agent">Multi-Agent</button>
+      <button class="filter-btn" data-filter="healthcare">Healthcare AI</button>
+      <button class="filter-btn" data-filter="forecasting">Forecasting</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+
+      <!-- 1 -->
+      <div class="project-card reveal" data-tags="generative-ai nlp healthcare">
+        <span class="project-featured">Featured</span>
+        <div class="project-header">
+          <div class="project-icon">🏥</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">AI-Powered Hospital Management System</div>
+        <div class="project-desc">Intelligent hospital platform automating patient registration, appointment scheduling, medical report handling, and doctor-patient interaction with AI-based symptom analysis and chatbot support.</div>
+        <div class="project-features">
+          <div class="feature-item">AI disease recommendation engine & NLP chatbot</div>
+          <div class="feature-item">Lab report summarization & Natural language SQL</div>
+          <div class="feature-item">LLM-powered conversational workflows & REST APIs</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span><span class="tech-pill">Flask</span><span class="tech-pill">TensorFlow</span><span class="tech-pill">LangChain</span><span class="tech-pill">MySQL</span><span class="tech-pill">Generative AI</span>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="project-card reveal reveal-delay-1" data-tags="multi-agent nlp">
+        <div class="project-header">
+          <div class="project-icon">🦷</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Multi-Agent Dental Appointment Chatbot</div>
+        <div class="project-desc">Production-grade multi-agent conversational AI for dental clinics, automating booking, rescheduling, cancellations, and patient queries via intelligent agent orchestration.</div>
+        <div class="project-features">
+          <div class="feature-item">Intelligent agent orchestration via LangChain & LangGraph</div>
+          <div class="feature-item">Real-time appointment booking & rescheduling automation</div>
+          <div class="feature-item">Natural language multi-turn conversation support</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span><span class="tech-pill">LangChain</span><span class="tech-pill">LangGraph</span><span class="tech-pill">LLMs</span><span class="tech-pill">Agentic AI</span>
+        </div>
+      </div>
+
+      <!-- ★ NEW: Apple Stock Price Prediction using LSTM -->
+      <div class="project-card reveal reveal-delay-2" data-tags="forecasting nlp">
+        <span class="project-featured">New</span>
+        <div class="project-header">
+          <div class="project-icon">🍎</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Apple Stock Price Prediction (LSTM)</div>
+        <div class="project-desc">Deep learning time-series forecasting model using Long Short-Term Memory (LSTM) networks to predict Apple Inc. (AAPL) stock prices. Trained on historical OHLCV data fetched via Yahoo Finance, achieving low RMSE with advanced sequence modeling techniques.</div>
+        <div class="project-features">
+          <div class="feature-item">Stacked LSTM architecture with dropout regularization for temporal sequence learning</div>
+          <div class="feature-item">MinMaxScaler normalization with sliding window approach for multi-step prediction</div>
+          <div class="feature-item">Visualization of predicted vs. actual prices with RMSE & MAE evaluation metrics</div>
+          <div class="feature-item">Historical data pipeline using yfinance API with 5-year AAPL dataset</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span><span class="tech-pill">LSTM</span><span class="tech-pill">TensorFlow</span><span class="tech-pill">Keras</span><span class="tech-pill">NumPy</span><span class="tech-pill">Pandas</span><span class="tech-pill">yfinance</span><span class="tech-pill">Matplotlib</span>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="project-card reveal" data-tags="computer-vision">
+        <div class="project-header">
+          <div class="project-icon">☀️</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Solar Panel Defect Detection System</div>
+        <div class="project-desc">Deep learning computer vision system that detects defects in solar panels via image analysis, identifies damaged regions, and provides AI-generated reasoning for maintenance teams.</div>
+        <div class="project-features">
+          <div class="feature-item">CNN-based defect detection with fault classification</div>
+          <div class="feature-item">AI-generated defect reasoning & image enhancement</div>
+          <div class="feature-item">Performance monitoring dashboard for inspections</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">CNN</span><span class="tech-pill">OpenCV</span><span class="tech-pill">TensorFlow</span><span class="tech-pill">Computer Vision</span>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="project-card reveal reveal-delay-1" data-tags="computer-vision healthcare">
+        <div class="project-header">
+          <div class="project-icon">🔬</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Skin Disease Detection System</div>
+        <div class="project-desc">AI-powered skin disease classification system trained on HAM10000 and DermNet datasets. Predicts disease type from uploaded images with severity estimation and treatment suggestions.</div>
+        <div class="project-features">
+          <div class="feature-item">EfficientNet deep CNN for multi-class classification</div>
+          <div class="feature-item">Precision, Recall, F1 evaluation for clinical accuracy</div>
+          <div class="feature-item">Severity analysis with treatment recommendation support</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">CNN</span><span class="tech-pill">EfficientNet</span><span class="tech-pill">TensorFlow</span><span class="tech-pill">Flask</span><span class="tech-pill">Transfer Learning</span>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="project-card reveal reveal-delay-2" data-tags="computer-vision nlp">
+        <div class="project-header">
+          <div class="project-icon">😊</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Facial Expression & Mental Health Analyzer</div>
+        <div class="project-desc">Hybrid AI system combining facial emotion recognition with mental health survey analysis to estimate emotional state and provide wellness suggestions using CNN + ANN architecture.</div>
+        <div class="project-features">
+          <div class="feature-item">Real-time facial emotion detection via CNN</div>
+          <div class="feature-item">Combined ANN + CNN behavioral analysis</div>
+          <div class="feature-item">Stress & mood prediction interactive dashboard</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">CNN</span><span class="tech-pill">ANN</span><span class="tech-pill">OpenCV</span><span class="tech-pill">Deep Learning</span>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="project-card reveal" data-tags="nlp generative-ai">
+        <div class="project-header">
+          <div class="project-icon">📊</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Smart Audit System</div>
+        <div class="project-desc">AI-driven auditing platform that analyzes documents to identify anomalies, inconsistencies, and risky financial patterns automatically, reducing manual auditing efforts through intelligent NLP processing.</div>
+        <div class="project-features">
+          <div class="feature-item">Automated fraud & risk detection via ML</div>
+          <div class="feature-item">NLP-based document understanding & analysis</div>
+          <div class="feature-item">Data validation, summarization & report generation</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span><span class="tech-pill">NLP</span><span class="tech-pill">Machine Learning</span><span class="tech-pill">Flask</span>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="project-card reveal reveal-delay-1" data-tags="nlp generative-ai healthcare">
+        <div class="project-header">
+          <div class="project-icon">🧪</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">AI-Powered Lab Report Summarizer</div>
+        <div class="project-desc">Intelligent system that summarizes complex medical and laboratory reports into simplified, patient-friendly language for better understanding by both patients and healthcare professionals.</div>
+        <div class="project-features">
+          <div class="feature-item">AI-based medical text understanding & summarization</div>
+          <div class="feature-item">Simplified health insights from clinical language</div>
+          <div class="feature-item">Automated document analysis pipeline</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">NLP</span><span class="tech-pill">Generative AI</span><span class="tech-pill">Python</span>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="project-card reveal reveal-delay-2" data-tags="multi-agent generative-ai">
+        <div class="project-header">
+          <div class="project-icon">✈️</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">AI Travel Planning Agent</div>
+        <div class="project-desc">AI travel assistant that helps users generate optimized, personalized travel plans based on budget, preferences, destinations, and timing using multi-agent workflow architecture.</div>
+        <div class="project-features">
+          <div class="feature-item">AI itinerary generation with budget optimization</div>
+          <div class="feature-item">Personalized recommendations via multi-agent workflow</div>
+          <div class="feature-item">Real-time API integration for destinations & pricing</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">Generative AI</span><span class="tech-pill">Multi-Agent Systems</span><span class="tech-pill">APIs</span><span class="tech-pill">Python</span>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="project-card reveal" data-tags="generative-ai nlp">
+        <div class="project-header">
+          <div class="project-icon">📋</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Insurance Claim Automation System</div>
+        <div class="project-desc">AI-based insurance claim processing system that automates claim verification, document analysis, and customer interaction, significantly reducing manual processing time with NLP-powered extraction.</div>
+        <div class="project-features">
+          <div class="feature-item">Automated claim analysis & document verification</div>
+          <div class="feature-item">NLP-based information extraction from documents</div>
+          <div class="feature-item">AI workflow automation for claim decisions</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">Generative AI</span><span class="tech-pill">NLP</span><span class="tech-pill">Automation</span><span class="tech-pill">Python</span>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="project-card reveal reveal-delay-1" data-tags="nlp generative-ai">
+        <div class="project-header">
+          <div class="project-icon">🕷️</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Web Scraping RAG Chatbot</div>
+        <div class="project-desc">Retrieval-Augmented Generation chatbot that collects website information via web scraping and answers user questions using semantic vector search and LLM-based reasoning for context-aware responses.</div>
+        <div class="project-features">
+          <div class="feature-item">Automated web scraping pipeline for data collection</div>
+          <div class="feature-item">Vector embeddings & semantic search retrieval</div>
+          <div class="feature-item">Context-aware multi-turn AI conversation</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">RAG</span><span class="tech-pill">LangChain</span><span class="tech-pill">LLMs</span><span class="tech-pill">Vector DB</span><span class="tech-pill">Python</span>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="project-card reveal reveal-delay-2" data-tags="generative-ai nlp multi-agent">
+        <div class="project-header">
+          <div class="project-icon">🛫</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Air India AI Customer Support Chatbot</div>
+        <div class="project-desc">AI-powered airline customer support chatbot assisting users with flight information, ticket status, baggage policies, cancellations, and refunds via multi-turn context-aware natural language conversations.</div>
+        <div class="project-features">
+          <div class="feature-item">Flight info, booking queries & refund handling</div>
+          <div class="feature-item">Multi-turn context-aware conversation system</div>
+          <div class="feature-item">FAQ automation & real-time interaction</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">Generative AI</span><span class="tech-pill">NLP</span><span class="tech-pill">LangChain</span><span class="tech-pill">Python</span><span class="tech-pill">APIs</span>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="project-card reveal" data-tags="nlp generative-ai">
+        <div class="project-header">
+          <div class="project-icon">💬</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Text-to-SQL AI Chatbot</div>
+        <div class="project-desc">Intelligent chatbot that converts natural language questions into SQL queries, enabling non-technical users to interact with databases directly through simple English without any SQL knowledge.</div>
+        <div class="project-features">
+          <div class="feature-item">Natural language to SQL conversion via LLMs</div>
+          <div class="feature-item">Database schema understanding & complex queries</div>
+          <div class="feature-item">Real-time data retrieval with conversational interface</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">LLMs</span><span class="tech-pill">NLP</span><span class="tech-pill">SQL</span><span class="tech-pill">LangChain</span><span class="tech-pill">Python</span>
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="project-card reveal reveal-delay-1" data-tags="nlp generative-ai">
+        <div class="project-header">
+          <div class="project-icon">🤖</div>
+          <div class="project-links">
+            <a href="https://github.com/Chiranjibdas6371" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">LLM-Powered RAG Chatbot</div>
+        <div class="project-desc">Context-aware document QA chatbot built with Retrieval-Augmented Generation, semantic retrieval, document embedding, and transformer-based response generation into a scalable AI pipeline.</div>
+        <div class="project-features">
+          <div class="feature-item">Document embedding & vector-based semantic retrieval</div>
+          <div class="feature-item">Transformer-based response generation pipeline</div>
+          <div class="feature-item">Scalable context-aware document question answering</div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">LangChain</span><span class="tech-pill">Vector Search</span><span class="tech-pill">Transformers</span><span class="tech-pill">Flask</span><span class="tech-pill">Python</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EDUCATION ══════════════════════════════════════════════════ -->
+<section id="education">
+  <div class="container">
+    <p class="section-label reveal">Academic Background</p>
+    <h2 class="section-title reveal reveal-delay-1">Education</h2>
+    <div class="divider reveal reveal-delay-1"></div>
+    <div class="edu-card reveal reveal-delay-2">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">B.Tech in Computer Science & Engineering</div>
+        <div class="edu-school">GIFT Autonomous College, Bhubaneswar &nbsp;·&nbsp; Affiliated to BPUT</div>
+        <div class="edu-meta">
+          <span class="edu-badge year">📅 Expected 2027</span>
+          <span class="edu-badge cgpa">⭐ CGPA 8.7 / 10</span>
+          <span class="edu-badge year">📍 Bhubaneswar, Odisha</span>
+        </div>
+        <p style="font-size:.88rem;color:var(--txt2);margin-top:14px;line-height:1.75;max-width:600px;">
+          Specializing in AI/ML with coursework spanning Data Structures & Algorithms, Database Management Systems, Object-Oriented Programming, and Computer Networks. Active in building production-grade AI systems alongside academic studies, maintaining a strong academic record with an 8.7 CGPA.
+        </p>
+      </div>
+    </div>
+
+   <div style="margin-top:48px;">
+  <p class="section-label reveal">Certifications</p>
+
+  <div class="certifications">
+
+    <!-- Udemy -->
+    <div class="cert-card reveal reveal-delay-1">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <div class="cert-name">
+          Master Data Science & AI: Python to Generative AI
+        </div>
+        <div class="cert-issuer">
+          Udemy · 108.5 Hours
+        </div>
+
+        <div class="skill-tags" style="margin-top:10px;">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Statistics</span>
+          <span class="skill-tag">EDA</span>
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">Deep Learning</span>
+          <span class="skill-tag">NLP</span>
+          <span class="skill-tag">Transformers</span>
+          <span class="skill-tag">LLMs</span>
+          <span class="skill-tag">RAG</span>
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">Generative AI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- YBI Foundation -->
+    <div class="cert-card reveal reveal-delay-2">
+      <div class="cert-icon">🤖</div>
+      <div>
+        <div class="cert-name">
+          AI/ML and Data Science with Python Internship
+        </div>
+        <div class="cert-issuer">
+          YBI Foundation · May 2025
+        </div>
+
+        <div class="skill-tags" style="margin-top:10px;">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Data Analysis</span>
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">AI Fundamentals</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apna College -->
+    <div class="cert-card reveal reveal-delay-3">
+      <div class="cert-icon">💻</div>
+      <div>
+        <div class="cert-name">
+          Alpha 6.0 DSA Batch
+        </div>
+        <div class="cert-issuer">
+          Apna College
+        </div>
+
+        <div class="skill-tags" style="margin-top:10px;">
+          <span class="skill-tag">Data Structures</span>
+          <span class="skill-tag">Algorithms</span>
+          <span class="skill-tag">Problem Solving</span>
+          <span class="skill-tag">Java</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NPTEL -->
+    <div class="cert-card reveal reveal-delay-4">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">
+          Computer Network and Internet Protocol — Elite
+        </div>
+        <div class="cert-issuer">
+          NPTEL · IIT Kharagpur
+        </div>
+
+        <div class="skill-tags" style="margin-top:10px;">
+          <span class="skill-tag">Computer Networks</span>
+          <span class="skill-tag">TCP/IP</span>
+          <span class="skill-tag">Network Protocols</span>
+          <span class="skill-tag">Internet Architecture</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NPTEL IoT -->
+    <div class="cert-card reveal reveal-delay-4">
+      <div class="cert-icon">🌐</div>
+      <div>
+        <div class="cert-name">
+          Introduction to Industry 4.0 and Internet of Things — Elite
+        </div>
+        <div class="cert-issuer">
+          NPTEL · IIT Kharagpur
+        </div>
+
+        <div class="skill-tags" style="margin-top:10px;">
+          <span class="skill-tag">Industry 4.0</span>
+          <span class="skill-tag">IoT</span>
+          <span class="skill-tag">Smart Systems</span>
+          <span class="skill-tag">Connected Devices</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ CONTACT ════════════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label reveal">Get in Touch</p>
+    <h2 class="section-title reveal reveal-delay-1">Let's Build Something<br>Intelligent Together</h2>
+    <div class="divider reveal reveal-delay-1"></div>
+    <div class="contact-grid">
+      <div class="reveal reveal-delay-1">
+        <p class="contact-desc">
+          I'm actively seeking AI/ML engineering roles, research collaborations, and internship opportunities. Whether you have an exciting AI project or just want to connect, I'd love to hear from you.
+        </p>
+        <div class="contact-items">
+          <a href="mailto:chiranjibdas4141@gmail.com" class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">chiranjibdas4141@gmail.com</div>
+            </div>
+          </a>
+          <a href="mailto:chiranjibdas2023@gift.edu.in" class="contact-item">
+            <div class="contact-item-icon">🏫</div>
+            <div>
+              <div class="contact-item-label">Academic Email</div>
+              <div class="contact-item-value">chiranjibdas2023@gift.edu.in</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/chiranjib-das-13449a294" target="_blank" class="contact-item">
+            <div class="contact-item-icon">💼</div>
+            <div>
+              <div class="contact-item-label">LinkedIn</div>
+              <div class="contact-item-value">linkedin.com/in/chiranjib-das-13449a294</div>
+            </div>
+          </a>
+          <a href="https://github.com/Chiranjibdas6371" target="_blank" class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">GitHub</div>
+              <div class="contact-item-value">github.com/Chiranjibdas6371</div>
+            </div>
+          </a>
+          <div class="contact-item" style="cursor:default;">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-value">Bhubaneswar, Odisha, India</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal reveal-delay-2">
+        <div class="form-title">Send a Message</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-input" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="your@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input type="text" class="form-input" placeholder="e.g. Internship Opportunity" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell me about the opportunity or project..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleFormSubmit(this)">
+          Send Message ↗
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-copy">
+        © 2026 <span class="grad">Chiranjib Das</span>. Built with ❤️ in Bhubaneswar, India.
+      </div>
+      <div class="footer-socials">
+        <a href="https://linkedin.com/in/chiranjib-das-13449a294" target="_blank" class="social-link" title="LinkedIn" style="width:36px;height:36px;font-size:.85rem;font-weight:900;">in</a>
+        <a href="https://github.com/Chiranjibdas6371" target="_blank" class="social-link" title="GitHub" style="width:36px;height:36px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="mailto:chiranjibdas4141@gmail.com" class="social-link" title="Email" style="width:36px;height:36px;font-size:.85rem;">✉</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── THEME TOGGLE ────────────────────────────────────────────────────
+const themeToggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+let isDark = true;
+themeToggle.addEventListener('click', () => {
+  isDark = !isDark;
+  html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeToggle.textContent = isDark ? '🌙' : '☀️';
+});
+
+// ── HAMBURGER MENU ───────────────────────────────────────────────────
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+function closeMobile() { mobileMenu.classList.remove('open'); }
+
+// ── SCROLL REVEAL ────────────────────────────────────────────────────
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ── CURSOR GLOW ──────────────────────────────────────────────────────
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', (e) => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top  = e.clientY + 'px';
+});
+
+// ── BACK TO TOP ──────────────────────────────────────────────────────
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 400));
+
+// ── PROJECT FILTER ───────────────────────────────────────────────────
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.project-card').forEach(card => {
+      if (filter === 'all') { card.classList.remove('hidden'); }
+      else {
+        const tags = (card.dataset.tags || '').split(' ');
+        card.classList.toggle('hidden', !tags.includes(filter));
+      }
+    });
+  });
+});
+
+// ── CONTACT FORM ─────────────────────────────────────────────────────
+function handleFormSubmit(btn) {
+  const form   = btn.closest('.contact-form');
+  const name   = form.querySelector('input[type=text]').value.trim();
+  const email  = form.querySelector('input[type=email]').value.trim();
+  const subject= form.querySelectorAll('input[type=text]')[1]?.value.trim();
+  const message= form.querySelector('textarea').value.trim();
+  if (!name || !email || !message) {
+    btn.textContent = '⚠️ Please fill all fields';
+    btn.style.background = '#ef4444';
+    setTimeout(() => { btn.innerHTML = 'Send Message ↗'; btn.style.background = ''; }, 2500);
+    return;
+  }
+  window.location.href = `mailto:chiranjibdas4141@gmail.com?subject=${encodeURIComponent(subject||'Portfolio Contact')}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
+  btn.innerHTML = '✓ Opening mail client...';
+  btn.style.background = '#10b981';
+  setTimeout(() => { btn.innerHTML = 'Send Message ↗'; btn.style.background = ''; }, 3000);
+}
+
+// ── NAV ACTIVE STATE ─────────────────────────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => { if (window.scrollY >= sec.offsetTop - 110) current = sec.getAttribute('id'); });
+  navLinks.forEach(link => {
+    link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--accent-glow)' : '';
+  });
+});
+
+// ── TYPEWRITER ────────────────────────────────────────────────────────
+const roles = ['AI/ML Engineer', 'Deep Learning Dev', 'LLM Engineer', 'Computer Vision Dev', 'Generative AI Engineer', 'Time Series Analyst'];
+let roleIdx = 0, charIdx = 0, deleting = false;
+const target = document.getElementById('roleText');
+if (target) {
+  function typeWriter() {
+    const current = roles[roleIdx];
+    if (!deleting) {
+      target.textContent = current.slice(0, charIdx + 1);
+      charIdx++;
+      if (charIdx === current.length) { deleting = true; setTimeout(typeWriter, 2000); return; }
+    } else {
+      target.textContent = current.slice(0, charIdx - 1);
+      charIdx--;
+      if (charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; }
+    }
+    setTimeout(typeWriter, deleting ? 55 : 90);
+  }
+  setTimeout(typeWriter, 1200);
+}
+
+// ── HIDE AVATAR INITIALS when image loads ────────────────────────────
+const avatarImg = document.querySelector('.hero-avatar img');
+const avatarInit = document.getElementById('avatarInitials');
+if (avatarImg) {
+  avatarImg.addEventListener('load', () => { if (avatarInit) avatarInit.style.display = 'none'; });
+  avatarImg.addEventListener('error', () => { avatarImg.style.display = 'none'; });
+}
+</script>
+</body>
+</html>
